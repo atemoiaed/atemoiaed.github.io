@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATEMOIA EDICAO E DESIGN LTDA</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #f4f4f6;
+    color: #1c1c1e;
+    line-height: 1.6;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+img {
+    max-width: 100%;
+    display: block;
+}
+header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #0c0c0d;
+}
+.navbar {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.logo-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ff5b3b, #ff2d1a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 16px;
+}
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+.logo-text span:nth-child(1) {
+    font-weight: 700;
+    font-size: 15px;
+    color: #ffffff;
+}
+.logo-text span:nth-child(2) {
+    font-size: 11px;
+    color: #f9fafb;
+    opacity: 0.7;
+}
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+.nav-links a {
+    font-size: 13px;
+    color: #f5f5f7;
+    opacity: 0.9;
+    position: relative;
+    padding-bottom: 4px;
+}
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff5b3b, #ffb03b);
+    transition: width 0.25s ease;
+}
+.nav-links a:hover::after {
+    width: 100%;
+}
+.nav-cta {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff5b3b, #ffb03b);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    border: none;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+}
+.hero-wrapper {
+    background: linear-gradient(135deg, rgba(12,12,13,0.98), rgba(12,12,13,0.9)), url("https://images.pexels.com/photos/159711/books-book-pages-read-literature-159711.jpeg") center/cover no-repeat fixed;
+}
+.hero {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 52px 20px 70px 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+}
+.hero-card {
+    background: #ffffff;
+    border-radius: 32px;
+    padding: 30px 28px;
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+    position: relative;
+    overflow: hidden;
+}
+.hero-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #f4f4f6;
+    font-size: 11px;
+    color: #3a3a3c;
+    margin-bottom: 14px;
+}
+.hero-chip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff5b3b, #ffb03b);
+}
+.hero-title {
+    font-size: 32px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    color: #111111;
+}
+.hero-title span {
+    color: #ff3b2f;
+}
+.hero-subtitle {
+    font-size: 15px;
+    color: #4a4a4c;
+    margin-bottom: 22px;
+}
+.hero-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+.hero-meta {
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+    color: #666668;
+}
+.hero-meta strong {
+    font-size: 18px;
+    color: #111111;
+}
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+.btn-primary {
+    padding: 11px 22px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff5b3b, #ffb03b);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+}
+.btn-ghost {
+    padding: 11px 22px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #111111;
+    font-size: 13px;
+    border: 1px solid #e0e0e5;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.btn-ghost:hover {
+    background: #111111;
+    border-color: #111111;
+    color: #ffffff;
+}
+.hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 11px;
+    color: #6a6a6d;
+}
+.hero-badges span strong {
+    font-size: 14px;
+    color: #111111;
+}
+.hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.hero-circle {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 20%, #ffb03b, #ff5b3b);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.4);
+}
+.hero-portrait {
+    position: absolute;
+    inset: 18px;
+    border-radius: 50%;
+    background: url("https://images.pexels.com/photos/7681259/pexels-photo-7681259.jpeg") center top/cover no-repeat;
+}
+.hero-floating-card {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(12, 12, 13, 0.96);
+    color: #f5f5f7;
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65);
+}
+.hero-floating-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #32d74b;
+}
+.hero-floating-card span strong {
+    color: #ffffff;
+}
+.section {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+.section-header {
+    max-width: 640px;
+    margin-bottom: 32px;
+}
+.section-kicker {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #ff5b3b;
+    margin-bottom: 6px;
+}
+.section-title {
+    font-size: 26px;
+    margin-bottom: 10px;
+    color: #111111;
+}
+.section-subtitle {
+    font-size: 14px;
+    color: #555557;
+}
+.section-dark {
+    background: #111111;
+    color: #f5f5f7;
+}
+.section-dark .section-title {
+    color: #ffffff;
+}
+.section-dark .section-subtitle {
+    color: #d2d2d7;
+}
+.about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 34px;
+}
+.about-text {
+    font-size: 14px;
+    color: #37373a;
+}
+.about-text p + p {
+    margin-top: 10px;
+}
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+.about-stat-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 16px 18px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+}
+.about-stat-label {
+    font-size: 11px;
+    color: #888890;
+    margin-bottom: 6px;
+}
+.about-stat-value {
+    font-size: 20px;
+    color: #111111;
+    margin-bottom: 4px;
+}
+.about-stat-note {
+    font-size: 12px;
+    color: #555557;
+}
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+.service-card {
+    background: #121213;
+    border-radius: 22px;
+    padding: 20px 18px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    position: relative;
+    overflow: hidden;
+}
+.service-tag {
+    display: inline-flex;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(244, 244, 246, 0.06);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ffb03b;
+    margin-bottom: 10px;
+}
+.service-title {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+.service-description {
+    font-size: 13px;
+    color: #d2d2d7;
+    margin-bottom: 16px;
+}
+.service-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #9b9ba0;
+}
+.service-arrow {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff5b3b, #ffb03b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #ffffff;
+}
+.highlight {
+    background: linear-gradient(145deg, #ff5b3b, #ffb03b);
+}
+.highlight .service-title {
+    color: #111111;
+}
+.highlight .service-description {
+    color: #3a3a3c;
+}
+.highlight .service-tag {
+    background: rgba(0, 0, 0, 0.14);
+    color: #ffffff;
+}
+.highlight .service-footer {
+    color: #3a3a3c;
+}
+.differentials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+.differential-card {
+    background: #181818;
+    border-radius: 22px;
+    padding: 20px 18px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.75);
+}
+.differential-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(244, 244, 246, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+.differential-title {
+    font-size: 15px;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+.differential-text {
+    font-size: 13px;
+    color: #d2d2d7;
+}
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+.process-step {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 20px 18px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+.process-number {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: #111111;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+.process-title {
+    font-size: 15px;
+    margin-bottom: 8px;
+    color: #101010;
+}
+.process-text {
+    font-size: 13px;
+    color: #4a4a4c;
+}
+.process-arrow {
+    position: absolute;
+    right: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #ff5b3b;
+}
+.process-grid div:last-child .process-arrow {
+    display: none;
+}
+.cta-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+}
+.cta-box {
+    background: #111111;
+    color: #f5f5f7;
+    border-radius: 28px;
+    padding: 26px 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+.cta-title {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+.cta-text {
+    font-size: 14px;
+    color: #d2d2d7;
+    margin-bottom: 18px;
+}
+.cta-notes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    font-size: 12px;
+    color: #a0a0a5;
+}
+.cta-notes span strong {
+    color: #ffffff;
+}
+.cta-side-note {
+    font-size: 13px;
+    color: #555557;
+}
+.cta-tags {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.cta-tag {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #ffffff;
+    font-size: 11px;
+    color: #111111;
+}
+.contact-strip {
+    background: #0c0c0d;
+    color: #f5f5f7;
+}
+.contact-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 20px 40px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 18px;
+}
+.contact-title {
+    font-size: 18px;
+    font-weight: 600;
+}
+.contact-data {
+    font-size: 13px;
+}
+.contact-data a {
+    color: #ffb03b;
+}
+.contact-footer {
+    font-size: 11px;
+    color: #9b9ba0;
+}
+.modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.65);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 40;
+}
+.modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+.modal-content {
+    background: #111111;
+    color: #f5f5f7;
+    padding: 24px 22px;
+    border-radius: 26px;
+    max-width: 420px;
+    width: 92%;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    position: relative;
+}
+.modal-light {
+    background: #ffffff;
+    color: #111111;
+}
+.modal-header {
+    margin-bottom: 18px;
+}
+.modal-kicker {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #ffb03b;
+    margin-bottom: 6px;
+}
+.modal-title {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+.modal-subtitle {
+    font-size: 13px;
+    color: #d2d2d7;
+}
+.modal-light .modal-subtitle {
+    color: #555557;
+}
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(244, 244, 246, 0.2);
+    color: #f5f5f7;
+    font-size: 16px;
+    cursor: pointer;
+}
+.modal-light .modal-close {
+    background: #f4f4f6;
+    color: #111111;
+}
+.form-grid {
+    display: grid;
+    gap: 12px;
+    margin-top: 6px;
+}
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+}
+.form-label {
+    color: #e5e5ea;
+}
+.modal-light .form-label {
+    color: #4a4a4c;
+}
+.form-hint {
+    font-size: 11px;
+    color: #a0a0ac;
+}
+.modal-light .form-hint {
+    color: #77777f;
+}
+.form-input,
+.form-textarea,
+.form-select {
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: 999px;
+    border: 1px solid #3a3a3c;
+    background: #1c1c1e;
+    color: #ffffff;
+    font-size: 13px;
+    outline: none;
+}
+.form-textarea {
+    min-height: 80px;
+    resize: vertical;
+    border-radius: 16px;
+}
+.form-select {
+    appearance: none;
+}
+.modal-light .form-input,
+.modal-light .form-textarea,
+.modal-light .form-select {
+    background: #f7f7fa;
+    color: #111111;
+    border-color: #d2d2d7;
+}
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+    border-color: #ff5b3b;
+}
+.form-footer {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 11px;
+    color: #a0a0ac;
+}
+.modal-light .form-footer {
+    color: #666668;
+}
+.btn-secondary {
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: #111111;
+    color: #ffffff;
+    font-size: 13px;
+    border: 1px solid #e0e0e5;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+.btn-secondary:hover {
+    background: #333336;
+}
+.btn-block {
+    width: 100%;
+    text-align: center;
+}
+@media (max-width: 960px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .hero-visual {
+        order: -1;
+    }
+    .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .services-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .differentials-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .process-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .cta-section {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (max-width: 720px) {
+    .nav-links {
+        display: none;
+    }
+    .hero-card {
+        padding: 24px 20px;
+    }
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="navbar">
+        <div class="logo-area">
+            <div class="logo-mark">
+                A
+            </div>
+            <div class="logo-text">
+                <span>ATEMOIA Studio</span>
+                <span>EDICAO • Design Editorial</span>
+            </div>
+        </div>
+        <nav class="nav-links">
+            <a href="#inicio">Início</a>
+            <a href="#sobre">Bastidores</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#processo">Nosso fluxo</a>
+            <a href="#diferenciais">Por que ATEMOIA</a>
+            <a href="#contato">Contato</a>
+        </nav>
+        <button class="nav-cta open-contact">
+            Falar com a equipe
+        </button>
+    </div>
+</header>
+<div id="inicio" class="hero-wrapper">
+    <section class="hero">
+        <div class="hero-card">
+            <div class="hero-chip">
+                <div class="hero-chip-dot"></div>
+                <span>Editoras, autores e marcas — bem-vindos</span>
+            </div>
+            <h1 class="hero-title">
+                Damos forma às histórias da
+                <span>cidade que lê</span>
+            </h1>
+            <p class="hero-subtitle">
+                ATEMOIA EDICAO E DESIGN LTDA transforma manuscritos, relatórios e revistas em publicações impressas e digitais prontas para serem descobertas — das livrarias do Jardim Botânico às plataformas globais de leitura.
+            </p>
+            <div class="hero-meta-row">
+                <div class="hero-meta">
+                    <span>Experiência editorial</span>
+                    <strong>5+ anos</strong>
+                    <span>em edição e design de livros, periódicos e diretórios.</span>
+                </div>
+                <div class="hero-meta">
+                    <span>Coleções lançadas</span>
+                    <strong>120+</strong>
+                    <span>títulos e séries desenhadas de ponta a ponta.</span>
+                </div>
+                <div class="hero-meta">
+                    <span>Clientes atendidos</span>
+                    <strong>Brasil &amp; exterior</strong>
+                    <span>com foco em projetos de alta curadoria.</span>
+                </div>
+            </div>
+            <div class="hero-actions">
+                <button class="btn-primary" data-scroll="#servicos">
+                    Ver soluções editoriais
+                </button>
+                <button class="btn-ghost open-contact">
+                    Descrever meu projeto
+                </button>
+            </div>
+            <div class="hero-badges">
+                <span><strong>Rio de Janeiro</strong> • Jardim Botânico</span>
+                <span>Impressos, e-books, revistas digitais e diretórios corporativos.</span>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-circle">
+                <div class="hero-portrait"></div>
+            </div>
+            <div class="hero-floating-card">
+                <div class="hero-floating-dot"></div>
+                <span>
+                    <strong>Deadline apertado?</strong>
+                    Encaixamos projetos complexos com planejamento claro.
+                </span>
+            </div>
+        </div>
+    </section>
+</div>
+<section id="sobre" class="section">
+    <div class="section-header">
+        <div class="section-kicker">
+            Quem escreve, quem desenha
+        </div>
+        <h2 class="section-title">
+            O estúdio que respira narrativa, tipografia e cidade
+        </h2>
+        <p class="section-subtitle">
+            Instalados na Rua Maria Angélica, no coração do Jardim Botânico, unimos olhar de redação, direção de arte e tecnologia editorial para que cada página pareça inevitável.
+        </p>
+    </div>
+    <div class="about-grid">
+        <div class="about-text">
+            <p>
+                ATEMOIA EDICAO E DESIGN LTDA  nasceu da união de editores, designers e produtores gráficos que passaram por grandes casas publicadoras, jornais e agências de conteúdo. Trazemos essa bagagem para projetos de livros, revistas e relatórios que precisam comunicar com clareza sem abrir mão de personalidade.
+            </p>
+            <p>
+                Cuidamos de todo o ciclo editorial: leitura crítica, preparação e revisão de texto, arquitetura da informação, projeto gráfico, diagramação responsiva e acompanhamento de impressão ou publicação digital. Cada detalhe é desenhado em diálogo com o público que você deseja alcançar.
+            </p>
+            <p>
+                Nosso time acompanha os padrões de acessibilidade, as boas práticas de usabilidade em leitura em telas e as especificações técnicas de plataformas como Apple Books, Kindle e distribuidoras acadêmicas. Isso garante que o mesmo conteúdo brilhe tanto em papel offset quanto no tablet do seu leitor.
+            </p>
+            <p>
+                A partir do Rio, trabalhamos com editoras, fundações culturais, universidades, órgãos públicos e empresas que usam publicações como peça estratégica de relacionamento. Seja um anuário bilíngue, uma coleção de ensaios ou um guia de experiências locais, posicionamos sua marca com rigor e sensibilidade.
+            </p>
+        </div>
+        <div class="about-stats">
+            <div class="about-stat-card">
+                <div class="about-stat-label">
+                    Catálogos, livros e relatórios entregues
+                </div>
+                <div class="about-stat-value">
+                    300+
+                </div>
+                <div class="about-stat-note">
+                    Projetos concluídos que combinam texto curado e design sob medida.
+                </div>
+            </div>
+            <div class="about-stat-card">
+                <div class="about-stat-label">
+                    Páginas revisadas por mês
+                </div>
+                <div class="about-stat-value">
+                    8.000
+                </div>
+                <div class="about-stat-note">
+                    Fluxo contínuo com controle de versão e checagem de consistência.
+                </div>
+            </div>
+            <div class="about-stat-card">
+                <div class="about-stat-label">
+                    Equipe multidisciplinar
+                </div>
+                <div class="about-stat-value">
+                    12
+                </div>
+                <div class="about-stat-note">
+                    Editores, designers, ilustradores, preparadores e especialistas em dados.
+                </div>
+            </div>
+            <div class="about-stat-card">
+                <div class="about-stat-label">
+                    Publicações com dados sensíveis
+                </div>
+                <div class="about-stat-value">
+                    Anonimato total
+                </div>
+                <div class="about-stat-note">
+                    Processos sigilosos para relatórios internos, auditorias e governança.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="servicos" class="section section-dark">
+    <div class="section-header">
+        <div class="section-kicker">
+            O que criamos juntos
+        </div>
+        <h2 class="section-title">
+            Soluções editoriais para livros, periódicos e diretórios vivos
+        </h2>
+        <p class="section-subtitle">
+            Da primeira leitura ao arquivo final fechado para impressão ou distribuição digital, construímos publicações que reúnem conteúdo confiável, narrativa envolvente e design que guia a leitura.
+        </p>
+    </div>
+    <div class="services-grid">
+        <article class="service-card">
+            <div class="service-tag">
+                Livros • E-books
+            </div>
+            <h3 class="service-title">
+                Edição completa de livros de não ficção
+            </h3>
+            <p class="service-description">
+                Ideal para editoras e autoras que precisam transformar conhecimento em obras organizadas e atraentes. Cuidamos da curadoria de capítulos, da estrutura de capítulos e parágrafos, da preparação e revisão, além do projeto gráfico impresso e digital. Entregamos arquivos prontos em formatos compatíveis com Apple Books, Kindle e impressão offset.
+            </p>
+            <div class="service-footer">
+                <span>Biografias, ensaios, catálogos, livros corporativos.</span>
+                <div class="service-arrow">
+                    →
+                </div>
+            </div>
+        </article>
+        <article class="service-card highlight">
+            <div class="service-tag">
+                Revistas • Jornais
+            </div>
+            <h3 class="service-title">
+                Design e redação para periódicos de marca
+            </h3>
+            <p class="service-description">
+                Criamos revistas institucionais, jornais de bairro, suplementos especiais e relatórios periódicos com linguagem jornalística e visual contemporâneo. Pensamos em grids flexíveis, hierarquia tipográfica e sistemas de capas que podem ser replicados a cada edição, mantendo consistência sem perder frescor.
+            </p>
+            <div class="service-footer">
+                <span>Periódicos impressos e versões digitais responsivas.</span>
+                <div class="service-arrow">
+                    →
+                </div>
+            </div>
+        </article>
+        <article class="service-card">
+            <div class="service-tag">
+                Dados • Diretórios
+            </div>
+            <h3 class="service-title">
+                Diretórios, anuários e relatórios com dados legíveis
+            </h3>
+            <p class="service-description">
+                Organizamos grandes volumes de dados em tabelas, mapas, perfis e infográficos que podem ser consultados com rapidez. Estruturamos índices, filtros, legendas e padrões visuais que facilitam a navegação, seja em papel, seja em PDF interativo, garantindo que cada número conte uma história.
+            </p>
+            <div class="service-footer">
+                <span>Anuários, guias de serviços, relatórios ESG.</span>
+                <div class="service-arrow">
+                    →
+                </div>
+            </div>
+        </article>
+    </div>
+</section>
+<section id="diferenciais" class="section section-dark">
+    <div class="section-header">
+        <div class="section-kicker">
+            Por que editoras voltam
+        </div>
+        <h2 class="section-title">
+            Três motivos para confiar sua próxima publicação à ATEMOIA
+        </h2>
+        <p class="section-subtitle">
+            Não somos apenas prestadores de serviço: atuamos como parceiros editoriais, conectando sua equipe ao universo da produção gráfica, dos dados e das plataformas digitais.
+        </p>
+    </div>
+    <div class="differentials-grid">
+        <article class="differential-card">
+            <div class="differential-icon">
+                ✦
+            </div>
+            <h3 class="differential-title">
+                Curadoria de conteúdo orientada a propósito
+            </h3>
+            <p class="differential-text">
+                Em vez de apenas diagramar o que chega pronto, participamos da definição do índice, do tom dos textos e da jornada de leitura. Isso evita excessos, ruídos e redundâncias, garantindo que cada página contribua para o objetivo da publicação, seja informar, registrar, vender ou inspirar.
+            </p>
+        </article>
+        <article class="differential-card">
+            <div class="differential-icon">
+                ☰
+            </div>
+            <h3 class="differential-title">
+                Sistemas visuais que escalam a cada edição
+            </h3>
+            <p class="differential-text">
+                Concebemos grades e componentes gráficos reutilizáveis para que sua equipe possa atualizar edições futuras sem começar do zero. Paletas, estilos de figuras, chamadas e boxes são documentados em guias rápidos que dialogam com designers internos e redações terceirizadas.
+            </p>
+        </article>
+        <article class="differential-card">
+            <div class="differential-icon">
+                ✓
+            </div>
+            <h3 class="differential-title">
+                Processos transparentes e prazos realistas
+            </h3>
+            <p class="differential-text">
+                Cada projeto é conduzido com cronograma detalhado, pontos de aprovação e entregas parciais, sempre compartilhados em canais digitais seguros. Isso dá visibilidade total ao avanço da produção e permite ajustes finos antes de a publicação seguir para impressão ou para o ambiente digital.
+            </p>
+        </article>
+    </div>
+</section>
+<section id="processo" class="section">
+    <div class="section-header">
+        <div class="section-kicker">
+            Como nasce uma publicação
+        </div>
+        <h2 class="section-title">
+            Nosso fluxo em três etapas, da ideia ao arquivo final
+        </h2>
+        <p class="section-subtitle">
+            Um caminho desenhado para editoras, organizações e autoras independentes que precisam de previsibilidade sem abrir mão de cuidado artesanal.
+        </p>
+    </div>
+    <div class="process-grid">
+        <div class="process-step">
+            <div class="process-number">
+                1
+            </div>
+            <h3 class="process-title">
+                Escuta, mapeamento e proposta editorial
+            </h3>
+            <p class="process-text">
+                Começamos com uma conversa estruturada para entender público, objetivo, tiragem, canais de distribuição e restrições de prazo. A partir daí, sugerimos formato, número de páginas, abordagens de texto e caminhos de design, detalhando um orçamento alinhado à estratégia da sua instituição.
+            </p>
+            <div class="process-arrow">
+                →
+            </div>
+        </div>
+        <div class="process-step">
+            <div class="process-number">
+                2
+            </div>
+            <h3 class="process-title">
+                Construção de conteúdo e protótipo visual
+            </h3>
+            <p class="process-text">
+                Organizamos originais, planilhas e imagens, propomos uma estrutura de capítulos e seções e desenhamos as primeiras páginas piloto. Essa fase define tipografias, ritmo de leitura, uso de fotos e ilustrações, além de exemplos de tabelas e infográficos para aprovação da direção do projeto.
+            </p>
+            <div class="process-arrow">
+                →
+            </div>
+        </div>
+        <div class="process-step">
+            <div class="process-number">
+                3
+            </div>
+            <h3 class="process-title">
+                Diagramação, revisão e entrega técnica
+            </h3>
+            <p class="process-text">
+                Com a linguagem aprovada, seguimos para a diagramação completa e as rodadas de revisão ortográfica, estilística e de consistência de dados. Finalizamos com arquivos otimizados para gráfica, PDF interativo ou plataformas digitais, acompanhando testes de impressão e validação em múltiplas telas.
+            </p>
+        </div>
+    </div>
+</section>
+<section id="contato" class="section">
+    <div class="cta-section">
+        <div class="cta-box">
+            <h2 class="cta-title">
+                Tem um projeto em mente? Vamos folhear essa ideia.
+            </h2>
+            <p class="cta-text">
+                Em poucas linhas você pode nos contar que tipo de publicação está planejando, quais são os prazos e quem precisa ser impactado. A partir daí, devolvemos um esboço de cronograma e sugestões de formatos que melhor conversam com a sua audiência.
+            </p>
+            
+            <div class="cta-notes">
+                <span>
+                    <strong>Resposta em até 2 dias úteis</strong><br>
+                    Retornamos com perguntas adicionais só quando realmente necessário.
+                </span>
+                <span>
+                    <strong>Sem telefonemas inesperados</strong><br>
+                    Todo contato é feito por e-mail, de forma organizada e rastreável.
+                </span>
+            </div>
+        </div>
+        <div>
+            <p class="cta-side-note">
+                Use o formulário para compartilhar:
+            </p>
+            <div class="cta-tags">
+                <span class="cta-tag">Tipo de publicação</span>
+                <span class="cta-tag">Tiragem ou alcance digital</span>
+                <span class="cta-tag">Prazo desejado</span>
+                <span class="cta-tag">Referências visuais</span>
+                <span class="cta-tag">Idiomas envolvidos</span>
+            </div>
+            <p class="cta-side-note">
+                Quanto mais contexto você trouxer, mais precisa será nossa proposta editorial e de design. Se preferir, também pode nos escrever diretamente para o e-mail corporativo informado abaixo.
+            </p>
+        </div>
+    </div>
+</section>
+<div class="contact-strip">
+    <div class="contact-inner">
+        <div class="contact-row">
+            <div class="contact-title">
+                Onde nos encontrar
+            </div>
+            <div class="contact-data">
+                ATEMOIA EDICAO E DESIGN LTDA<br>
+                Rua Maria Angélica, 481, APT 202<br>
+                22461-151 Rio de Janeiro — Jardim Botânico<br>
+                E-mail:
+                <a href="mailto:main@atemoiaedicaoedesign.pro">
+                    main@atemoiaedicaoedesign.pro
+                </a>
+            </div>
+        </div>
+        <div class="contact-row">
+            <div class="contact-footer">
+                Publicações pensadas para papel e tela, com o mesmo cuidado de leitura.
+            </div>
+            <div class="contact-footer">
+                © ATEMOIA EDICAO E DESIGN LTDA — todos os direitos reservados.
+            </div>
+        </div>
+    </div>
+</div>
+<div id="contact-modal" class="modal">
+    <div class="modal-content">
+        <button class="modal-close" type="button">
+            ×
+        </button>
+        <div class="modal-header">
+            <div class="modal-kicker">
+                Formulário de projeto editorial
+            </div>
+            <h3 class="modal-title">
+                Conte para nós o que você deseja publicar
+            </h3>
+            <p class="modal-subtitle">
+                Responda em poucas frases. Usaremos essas informações apenas para entender seu projeto e enviar uma proposta personalizada por e-mail.
+            </p>
+        </div>
+        <form id="contact-form">
+            <div class="form-grid">
+                <div class="form-field">
+                    <label class="form-label" for="nome">
+                        Seu nome completo
+                    </label>
+                    <input class="form-input" id="nome" name="nome" type="text" required placeholder="Ex.: Ana Santos, editoria de conteúdo">
+                    <span class="form-hint">
+                        Conte quem está à frente do projeto e, se quiser, mencione o setor ou área.
+                    </span>
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="email">
+                        E-mail para contato
+                    </label>
+                    <input class="form-input" id="email" name="email" type="email" required placeholder="Ex.: voce@suaeditora.com">
+                    <span class="form-hint">
+                        É por aqui que enviaremos nossa resposta e eventuais perguntas adicionais.
+                    </span>
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="organizacao">
+                        Organização ou selo editorial
+                    </label>
+                    <input class="form-input" id="organizacao" name="organizacao" type="text" placeholder="Ex.: Editora Lagoa, Fundação Horizonte">
+                    <span class="form-hint">
+                        Caso seja um projeto independente, você pode apenas indicar que é autora ou autor solo.
+                    </span>
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="tipo">
+                        Tipo de publicação que você imagina
+                    </label>
+                    <select class="form-select" id="tipo" name="tipo">
+                        <option value="">
+                            Escolha uma opção
+                        </option>
+                        <option value="livro">
+                            Livro ou coleção de livros
+                        </option>
+                        <option value="revista">
+                            Revista, jornal ou suplemento especial
+                        </option>
+                        <option value="diretorio">
+                            Diretório, anuário ou relatório de dados
+                        </option>
+                        <option value="outro">
+                            Outro formato editorial
+                        </option>
+                    </select>
+                    <span class="form-hint">
+                        Se selecionar “Outro formato editorial”, descreva no campo de mensagem abaixo.
+                    </span>
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="mensagem">
+                        Mensagem rápida sobre o projeto
+                    </label>
+                    <textarea class="form-textarea" id="mensagem" name="mensagem" required placeholder="Em 5 a 10 linhas, conte o assunto central, o público desejado, o prazo e se haverá versão impressa, digital ou ambas."></textarea>
+                    <span class="form-hint">
+                        Você pode incluir links de referência, títulos que admira e qualquer detalhe que considere importante.
+                    </span>
+                </div>
+            </div>
+            <div class="form-footer">
+                <button class="btn-primary btn-block" type="submit">
+                    Enviar detalhes do projeto
+                </button>
+                <span>
+                    Ao enviar, você concorda em ser contatado exclusivamente por e-mail para continuidade da conversa sobre este projeto.
+                </span>
+            </div>
+        </form>
+    </div>
+</div>
+<div id="success-modal" class="modal">
+    <div class="modal-content modal-light">
+        <button class="modal-close" type="button">
+            ×
+        </button>
+        <div class="modal-header">
+            <div class="modal-kicker">
+                Mensagem enviada
+            </div>
+            <h3 class="modal-title">
+                Obrigado por compartilhar seu projeto editorial
+            </h3>
+            <p class="modal-subtitle">
+                Recebemos as informações enviadas pelo formulário e nossa equipe já foi notificada. Você receberá uma resposta em breve no endereço de e-mail informado, com próximos passos e possíveis perguntas de aprofundamento.
+            </p>
+        </div>
+        <div class="form-footer">
+            <button class="btn-secondary btn-block" type="button" data-close-success>
+                Fechar e voltar ao site
+            </button>
+            <span>
+                Se achar que esqueceu algum detalhe importante, você pode reenviar um novo formulário ou escrever diretamente para
+                <strong>main@atemoiaedicaoedesign.pro</strong>.
+            </span>
+        </div>
+    </div>
+</div>
+<script>
+function enableSmoothScroll() {
+    var links = document.querySelectorAll('a[href^="#"], button[data-scroll]');
+    links.forEach(function (link) {
+        link.addEventListener("click", function (event) {
+            var targetSelector = link.getAttribute("href") || link.getAttribute("data-scroll");
+            if (!targetSelector || targetSelector === "#") {
+                return;
+            }
+            var element = document.querySelector(targetSelector);
+            if (element) {
+                event.preventDefault();
+                element.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+        });
+    });
+}
+function setupContactModals() {
+    var contactModal = document.getElementById("contact-modal");
+    var successModal = document.getElementById("success-modal");
+    var openButtons = document.querySelectorAll(".open-contact");
+    var contactCloseButtons = contactModal.querySelectorAll(".modal-close");
+    var successCloseButtons = successModal.querySelectorAll(".modal-close, [data-close-success]");
+    var form = document.getElementById("contact-form");
+    openButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            contactModal.classList.add("active");
+        });
+    });
+    contactCloseButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            contactModal.classList.remove("active");
+        });
+    });
+    successCloseButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            successModal.classList.remove("active");
+        });
+    });
+    contactModal.addEventListener("click", function (event) {
+        if (event.target === contactModal) {
+            contactModal.classList.remove("active");
+        }
+    });
+    successModal.addEventListener("click", function (event) {
+        if (event.target === successModal) {
+            successModal.classList.remove("active");
+        }
+    });
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        contactModal.classList.remove("active");
+        successModal.classList.add("active");
+        form.reset();
+    });
+}
+document.addEventListener("DOMContentLoaded", function () {
+    enableSmoothScroll();
+    setupContactModals();
+});
+</script>
+</body>
+</html>
